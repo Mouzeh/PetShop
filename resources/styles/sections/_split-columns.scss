@@ -1,0 +1,249 @@
+// ===========================================
+// SPLIT COLUMNS - Sección dividida 50/50
+// ===========================================
+
+.split-columns {
+  display: flex;
+  min-height: 550px;
+
+  @media (max-width: $breakpoint-md) {
+    flex-direction: column;
+  }
+
+  &__col {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-2xl;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: $transition-slow;
+
+    // Gradiente base
+    &--dogs {
+      background: $gradient-blue;
+
+      &::before {
+        background: linear-gradient(135deg, rgba(0,0,0,0.1) 0%, transparent 100%);
+      }
+    }
+
+    &--cats {
+      background: $gradient-orange;
+
+      &::before {
+        background: linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.1) 100%);
+      }
+    }
+
+    // Overlay para efecto hover
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      transition: $transition-base;
+    }
+
+    // Patrón decorativo
+    &::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+      z-index: 1;
+      transition: $transition-slow;
+    }
+
+    &:hover {
+      flex: 1.1;
+
+      &::after {
+        transform: scale(1.2);
+      }
+
+      .split-columns__product {
+        transform: translateY(-10px) scale(1.05);
+      }
+
+      .split-columns__icon {
+        transform: scale(1.1);
+      }
+
+      .split-columns__title {
+        transform: translateY(-5px);
+      }
+    }
+
+    @media (max-width: $breakpoint-md) {
+      padding: $spacing-xl $spacing-lg;
+      min-height: 450px;
+
+      &:hover {
+        flex: 1;
+      }
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 3;
+    position: relative;
+    max-width: 300px;
+  }
+
+  &__brand {
+    width: 180px;
+    height: auto;
+    margin-bottom: $spacing-base;
+    transition: $transition-base;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  &__label {
+    color: $color-white;
+    font-size: $font-size-lg;
+    font-weight: 500;
+    margin-bottom: $spacing-md;
+    opacity: 0.9;
+    letter-spacing: 0.05em;
+  }
+
+  &__icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: $spacing-md;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.15);
+    border-radius: $radius-circle;
+    backdrop-filter: blur(10px);
+    transition: $transition-base;
+    border: 2px solid rgba(255,255,255,0.2);
+
+    svg {
+      width: 45px;
+      height: 45px;
+      fill: $color-white;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: 800;
+    color: $color-white;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    transition: $transition-base;
+
+    @media (max-width: $breakpoint-lg) {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__cta {
+    margin-top: $spacing-lg;
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-sm;
+    color: $color-white;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: $spacing-sm $spacing-base;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: $radius-full;
+    transition: $transition-base;
+    opacity: 0;
+    transform: translateY(10px);
+
+    .split-columns__col:hover & {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    &:hover {
+      background: rgba(255,255,255,0.2);
+      border-color: $color-white;
+    }
+  }
+
+  &__product {
+    position: absolute;
+    bottom: -20px;
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+    z-index: 2;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.3));
+    transition: $transition-slow;
+
+    .split-columns__col--dogs & {
+      left: 8%;
+    }
+
+    .split-columns__col--cats & {
+      right: 8%;
+    }
+
+    @media (max-width: $breakpoint-lg) {
+      width: 160px;
+    }
+
+    @media (max-width: $breakpoint-md) {
+      width: 140px;
+      bottom: -10px;
+
+      .split-columns__col--dogs & {
+        left: 5%;
+      }
+
+      .split-columns__col--cats & {
+        right: 5%;
+      }
+    }
+  }
+
+  // Decoración de huellas (opcional)
+  &__paw-prints {
+    position: absolute;
+    top: 20%;
+    opacity: 0.1;
+    z-index: 1;
+
+    .split-columns__col--dogs & {
+      right: 15%;
+    }
+
+    .split-columns__col--cats & {
+      left: 15%;
+    }
+  }
+}
+
+// Variante con CTA buttons
+.split-columns--with-cta {
+  .split-columns__content {
+    padding-bottom: $spacing-xl;
+  }
+}

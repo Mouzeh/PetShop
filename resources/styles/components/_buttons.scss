@@ -1,0 +1,201 @@
+// ===========================================
+// BUTTONS - Estilos de botones
+// ===========================================
+
+// Botón base
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  font-family: $font-primary;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+  border-radius: $radius-full;
+  cursor: pointer;
+  transition: $transition-base;
+  position: relative;
+  overflow: hidden;
+
+  // Tamaños
+  &--sm {
+    font-size: $font-size-xs;
+    padding: $spacing-sm $spacing-base;
+  }
+
+  &--md {
+    font-size: $font-size-sm;
+    padding: $spacing-base $spacing-lg;
+  }
+
+  &--lg {
+    font-size: $font-size-base;
+    padding: $spacing-md $spacing-xl;
+  }
+
+  // Efecto shine
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transition: $transition-slow;
+  }
+
+  &:hover::before {
+    left: 100%;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    transition: $transition-base;
+  }
+
+  &:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+// Botón primario
+.btn-primary,
+.btn--primary {
+  @extend .btn;
+  background: $gradient-primary;
+  color: $color-white;
+  box-shadow: $shadow-base, 0 0 20px rgba(227, 30, 36, 0.3);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-lg, 0 0 30px rgba(227, 30, 36, 0.4);
+  }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+}
+
+// Botón secundario
+.btn-secondary,
+.btn--secondary {
+  @extend .btn;
+  background: transparent;
+  color: $color-primary;
+  border: 2px solid $color-primary;
+
+  &:hover {
+    background: $color-primary;
+    color: $color-white;
+    transform: translateY(-2px);
+  }
+}
+
+// Botón outline blanco
+.btn-outline-white,
+.btn--outline-white {
+  @extend .btn;
+  background: transparent;
+  color: $color-white;
+  border: 2px solid rgba($color-white, 0.5);
+
+  &:hover {
+    background: rgba($color-white, 0.1);
+    border-color: $color-white;
+  }
+}
+
+// Botón dark
+.btn-dark,
+.btn--dark {
+  @extend .btn;
+  background: $color-bg-dark;
+  color: $color-white;
+
+  &:hover {
+    background: #333333; // Lightened version of $color-bg-dark
+    transform: translateY(-2px);
+  }
+}
+
+// Botón ghost
+.btn-ghost,
+.btn--ghost {
+  @extend .btn;
+  background: transparent;
+  color: $color-text;
+
+  &:hover {
+    background: rgba($color-text, 0.05);
+  }
+}
+
+// Botón con icono
+.btn-icon {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: $radius-circle;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover svg {
+    transform: none;
+  }
+}
+
+// Botón full width
+.btn-block,
+.btn--block {
+  width: 100%;
+}
+
+// Estados
+.btn:disabled,
+.btn--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+// Link button
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  transition: $transition-base;
+
+  &::after {
+    content: '→';
+    transition: $transition-base;
+  }
+
+  &:hover {
+    color: var(--color-primary-dark);
+
+    &::after {
+      transform: translateX(5px);
+    }
+  }
+}

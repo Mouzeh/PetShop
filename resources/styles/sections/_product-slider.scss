@@ -1,0 +1,263 @@
+// ===========================================
+// PRODUCT SLIDER - Sección con fondo oscuro
+// ===========================================
+
+.product-slider {
+  background: $color-bg-dark;
+  background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 50%, #1A1A1A 100%);
+  padding: $spacing-section 0;
+  position: relative;
+  overflow: hidden;
+
+  // Efecto de partículas/puntos decorativos
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba($color-primary-static, 0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, rgba($color-primary-static, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  &__container {
+    max-width: $container-width;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: $spacing-2xl;
+    position: relative;
+    z-index: 2;
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: $spacing-xl;
+    }
+  }
+
+  &__content {
+    @media (max-width: $breakpoint-md) {
+      order: 1;
+    }
+  }
+
+  &__subtitle {
+    display: inline-block;
+    color: $color-primary;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: $spacing-base;
+
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 30px;
+      height: 2px;
+      background: $color-primary;
+      margin-right: $spacing-sm;
+      vertical-align: middle;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-5xl;
+    font-weight: 900;
+    color: $color-white;
+    line-height: 1.05;
+    margin-bottom: $spacing-lg;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+
+    // Efecto de texto con gradiente
+    background: linear-gradient(180deg, #FFFFFF 0%, #E0E0E0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    @media (max-width: $breakpoint-lg) {
+      font-size: $font-size-4xl;
+    }
+
+    @media (max-width: $breakpoint-md) {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  &__description {
+    color: rgba($color-white, 0.7);
+    font-size: $font-size-lg;
+    line-height: 1.7;
+    margin-bottom: $spacing-xl;
+    max-width: 400px;
+
+    @media (max-width: $breakpoint-md) {
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-sm;
+    background: $gradient-primary;
+    color: $color-white;
+    padding: $spacing-base $spacing-xl;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: $radius-full;
+    box-shadow: $shadow-lg, 0 0 30px rgba($color-primary-static, 0.4);
+    transition: $transition-base;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: $transition-slow;
+    }
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: $shadow-xl, 0 0 40px rgba($color-primary-static, 0.5);
+
+      &::before {
+        left: 100%;
+      }
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+      transition: $transition-base;
+    }
+
+    &:hover svg {
+      transform: translateX(4px);
+    }
+  }
+
+  &__images {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    min-height: 400px;
+
+    @media (max-width: $breakpoint-md) {
+      order: 0;
+      min-height: 300px;
+    }
+  }
+
+  &__product {
+    width: 220px;
+    height: auto;
+    object-fit: contain;
+    position: relative;
+    z-index: 3;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+    animation: float 6s ease-in-out infinite;
+    transform-origin: bottom center;
+
+    @media (max-width: $breakpoint-md) {
+      width: 160px;
+    }
+  }
+
+  &__pet {
+    width: 320px;
+    height: auto;
+    object-fit: cover;
+    border-radius: $radius-lg;
+    position: relative;
+    z-index: 2;
+    margin-left: -40px;
+    box-shadow: $shadow-xl;
+    transition: $transition-base;
+
+    &:hover {
+      transform: scale(1.02);
+    }
+
+    @media (max-width: $breakpoint-md) {
+      width: 220px;
+      margin-left: -20px;
+    }
+  }
+
+  // Círculo decorativo detrás
+  &__images::before {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: $radius-circle;
+    background: radial-gradient(circle, rgba($color-primary-static, 0.15) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+
+    @media (max-width: $breakpoint-md) {
+      width: 250px;
+      height: 250px;
+    }
+  }
+
+  &__dots {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-sm;
+    margin-top: $spacing-2xl;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: $radius-circle;
+    background-color: rgba($color-white, 0.2);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover {
+      background-color: rgba($color-white, 0.4);
+      transform: scale(1.1);
+    }
+
+    &--active {
+      background-color: $color-primary;
+      border-color: rgba($color-primary-static, 0.3);
+      box-shadow: 0 0 15px rgba($color-primary-static, 0.5);
+    }
+  }
+}
+
+// Animación de flotación
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}

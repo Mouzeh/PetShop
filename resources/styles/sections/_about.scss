@@ -1,0 +1,188 @@
+// ===========================================
+// ABOUT - Sección sobre nosotros
+// ===========================================
+
+.about {
+  @include section-padding;
+  background: $color-white;
+  position: relative;
+  overflow: hidden;
+
+  .container {
+    @include container;
+  }
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-2xl;
+  align-items: center;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+  }
+}
+
+.about-text {
+  @media (max-width: $breakpoint-md) {
+    order: 1;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: $font-size-4xl;
+    font-weight: 800;
+    color: $color-text;
+    margin-bottom: $spacing-lg;
+    line-height: 1.1;
+
+    @media (max-width: $breakpoint-md) {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  p {
+    font-size: $font-size-lg;
+    color: $color-text-light;
+    line-height: 1.8;
+    margin-bottom: $spacing-lg;
+
+    &:last-of-type {
+      margin-bottom: $spacing-xl;
+    }
+  }
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-base;
+  margin-bottom: $spacing-xl;
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    svg {
+      width: 24px;
+      height: 24px;
+      color: $color-primary;
+      flex-shrink: 0;
+    }
+
+    span {
+      font-size: $font-size-sm;
+      font-weight: 600;
+      color: $color-text;
+    }
+  }
+}
+
+.about-image {
+  position: relative;
+
+  @media (max-width: $breakpoint-md) {
+    order: 0;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-xl;
+  }
+
+  // Decoración
+  &::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100%;
+    height: 100%;
+    border: 3px solid $color-primary;
+    border-radius: $radius-lg;
+    z-index: -1;
+    opacity: 0.3;
+
+    @media (max-width: $breakpoint-md) {
+      display: none;
+    }
+  }
+
+  // Badge de experiencia
+  &__badge {
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    background: $color-primary;
+    color: $color-white;
+    padding: $spacing-lg;
+    border-radius: $radius-md;
+    text-align: center;
+    box-shadow: $shadow-lg;
+
+    @media (max-width: $breakpoint-md) {
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    strong {
+      display: block;
+      font-size: $font-size-4xl;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    span {
+      font-size: $font-size-sm;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+  }
+}
+
+// Stats section
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-lg;
+  margin-top: $spacing-2xl;
+  padding-top: $spacing-2xl;
+  border-top: 1px solid rgba($color-text, 0.1);
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &__item {
+    text-align: center;
+
+    strong {
+      display: block;
+      font-size: $font-size-4xl;
+      font-weight: 900;
+      color: $color-primary;
+      margin-bottom: $spacing-xs;
+
+      @media (max-width: $breakpoint-md) {
+        font-size: $font-size-3xl;
+      }
+    }
+
+    span {
+      font-size: $font-size-sm;
+      color: $color-text-light;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+}

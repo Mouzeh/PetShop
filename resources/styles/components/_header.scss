@@ -1,0 +1,734 @@
+// ===========================================
+// HEADER - Navegación (Corregido)
+// ===========================================
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+
+  // Estado scrolled
+  &.scrolled {
+    .header__topbar {
+      transform: translateY(-100%);
+      height: 0;
+      padding: 0;
+      opacity: 0;
+    }
+
+    .header__nav {
+      background: rgba(26, 26, 26, 0.98);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+  }
+
+  // Container común
+  &__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  // ===========================================
+  // TOP BAR
+  // ===========================================
+  &__topbar {
+    background: #111;
+    padding: $spacing-xs 0;
+    font-size: $font-size-sm;
+    transition: all 0.3s ease;
+    overflow: hidden;
+
+    .header__container {
+      height: 32px;
+    }
+
+    @media (max-width: $breakpoint-md) {
+      display: none;
+    }
+  }
+
+  &__brands {
+    color: rgba($color-white, 0.7);
+    font-size: $font-size-xs;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+  }
+
+  &__country {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-xs $spacing-sm;
+    background: rgba($color-white, 0.1);
+    border-radius: $radius-sm;
+    color: $color-white;
+    font-size: $font-size-xs;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba($color-white, 0.2);
+    }
+  }
+
+  // ===========================================
+  // NAVEGACIÓN PRINCIPAL
+  // ===========================================
+  &__nav {
+    background: $color-bg-dark;
+    transition: all 0.3s ease;
+    position: relative; // Necesario para z-index context
+
+    .header__container {
+      height: 70px;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    z-index: 101; // Asegurar que el logo esté sobre el menú si colapsa
+
+    img,
+    .custom-logo {
+      height: 45px;
+      width: auto;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover img,
+    &:hover .custom-logo {
+      transform: scale(1.05);
+    }
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2xl;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    margin-left: $spacing-2xl;
+    height: 100%;
+
+    // Estilos para items del menú de WordPress
+    > li {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+
+      > a {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: $color-white;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: $font-size-base;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: $spacing-sm 0;
+        transition: all 0.3s ease;
+        position: relative;
+
+        // Efecto underline animado
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 0;
+          height: 3px;
+          background: var(--color-primary);
+          transition: width 0.3s ease;
+          border-radius: 2px;
+        }
+
+        &:hover {
+          color: var(--color-primary);
+
+          &::after {
+            width: 100%;
+          }
+        }
+      }
+
+      // Items con submenú
+      &.menu-item-has-children {
+        > a::before {
+          content: '';
+          position: absolute;
+          bottom: -10px;
+          left: 0;
+          width: 100%;
+          height: 20px;
+        }
+      }
+
+      // Submenú dropdown
+      > .sub-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        min-width: 220px;
+        background: $color-white;
+        border-radius: $radius-md;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        padding: $spacing-base 0;
+        list-style: none;
+        z-index: 100;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: -8px;
+          left: 50%;
+          transform: translateX(-50%);
+          border-left: 10px solid transparent;
+          border-right: 10px solid transparent;
+          border-bottom: 10px solid $color-white;
+        }
+
+        li {
+          a {
+            display: block;
+            padding: $spacing-sm $spacing-lg;
+            color: $color-text;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: $font-size-sm;
+            transition: all 0.2s ease;
+
+            &:hover {
+              background: $color-bg-light;
+              color: var(--color-primary);
+              padding-left: $spacing-xl;
+            }
+          }
+        }
+      }
+
+      &:hover > .sub-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    @media (max-width: $breakpoint-lg) {
+      display: none;
+    }
+  }
+
+  &__item {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+
+    &--dropdown {
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 20px;
+        transform: translateY(100%);
+        background: transparent;
+        z-index: 90;
+      }
+
+      &:hover .mega-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+        transition-delay: 0s;
+      }
+
+      > .header__link svg {
+        transition: transform 0.3s ease;
+      }
+
+      &:hover > .header__link svg {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: $color-white;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: $font-size-base;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: $spacing-sm 0;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 102;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--color-primary);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    &:hover {
+      color: var(--color-primary);
+
+      &::after {
+        width: 100%;
+      }
+    }
+
+    // En topbar
+    .header__topbar & {
+      color: rgba($color-white, 0.8);
+      text-transform: none;
+      font-weight: 400;
+      font-size: $font-size-sm;
+
+      &::after {
+        display: none;
+      }
+
+      svg {
+        opacity: 0.7;
+      }
+
+      &:hover {
+        color: $color-white;
+      }
+    }
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: $color-white;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: $spacing-sm $spacing-lg;
+    border-radius: $radius-sm;
+    margin-left: auto;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: $breakpoint-lg) {
+      display: none;
+    }
+  }
+
+  &__toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 30px;
+    height: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+
+    span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: $color-white;
+      transition: all 0.3s ease;
+    }
+
+    &:hover span {
+      background: var(--color-primary);
+    }
+
+    @media (max-width: $breakpoint-lg) {
+      display: flex;
+    }
+  }
+}
+
+// ===========================================
+// MEGA MENU (Corregido)
+// ===========================================
+.mega-menu {
+  position: absolute;
+  top: 100%; // Justo debajo del nav
+  left: 50%; // Centrado horizontal
+  
+  // ✨ FIX 3: Estado inicial corregido
+  // Centrado en X (-50%) y desplazado hacia abajo en Y (15px)
+  transform: translateX(-50%) translateY(15px);
+  
+  min-width: 700px;
+  background: $color-white;
+  border-radius: $radius-md;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  z-index: 100;
+  overflow: hidden;
+
+  // ✨ FIX 4: Transición con Delay al salir
+  // Delay de 0.1s en visibility para dar tiempo al mouse de cruzar el puente
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 0s linear 0.1s;
+
+  // Triángulo indicador
+  &::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid $color-white;
+  }
+  
+  // Para evitar que el mouse se pierda en el triangulo
+  padding-top: 5px; 
+
+  &__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: $spacing-lg;
+    padding: $spacing-lg;
+  }
+
+  &__section {
+    &--featured {
+      background: $color-bg-light;
+      margin: -$spacing-lg; // Romper padding del padre
+      margin-left: 0;
+      padding: $spacing-lg;
+      margin-top: -5px; // Compensar el padding-top extra del menu
+    }
+  }
+
+  &__title {
+    font-size: $font-size-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-text-muted;
+    margin-bottom: $spacing-base;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: $spacing-sm;
+    }
+
+    a {
+      color: $color-text;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: $font-size-base;
+      transition: all 0.2s ease;
+      display: block;
+      padding: $spacing-xs 0;
+
+      &:hover {
+        color: var(--color-primary);
+        transform: translateX(5px);
+      }
+    }
+  }
+
+  &__featured {
+    position: relative;
+    border-radius: $radius-base;
+    overflow: hidden;
+    height: 100%;
+    min-height: 200px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: $spacing-base;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      color: $color-white;
+
+      span {
+        font-size: $font-size-xs;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        opacity: 0.8;
+      }
+
+      h5 {
+        font-size: $font-size-lg;
+        font-weight: 700;
+        margin: $spacing-xs 0;
+      }
+    }
+  }
+
+  &__btn {
+    display: inline-block;
+    background: var(--color-primary);
+    color: $color-white;
+    font-size: $font-size-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-sm;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--color-primary-dark);
+    }
+  }
+}
+
+// ===========================================
+// MOBILE MENU (Sin cambios mayores, solo mantener)
+// ===========================================
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $color-bg-dark;
+  z-index: 2000;
+  padding: $spacing-2xl;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+
+  &.active {
+    display: flex;
+  }
+
+  &__close {
+    position: absolute;
+    top: $spacing-lg;
+    right: $spacing-lg;
+    background: none;
+    border: none;
+    color: $color-white;
+    cursor: pointer;
+    padding: $spacing-sm;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: var(--color-primary);
+      transform: rotate(90deg);
+    }
+  }
+
+  &__nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: $spacing-xl;
+    padding-top: $spacing-2xl;
+  }
+
+  // Estilos para menú de WordPress en móvil
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-base;
+
+    > li {
+      > a {
+        color: $color-white;
+        text-decoration: none;
+        font-size: $font-size-2xl;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        display: block;
+        padding: $spacing-sm 0;
+        transition: all 0.3s ease;
+        border-bottom: 2px solid transparent;
+
+        &:hover {
+          color: var(--color-primary);
+          border-bottom-color: var(--color-primary);
+        }
+      }
+
+      // Submenú en móvil
+      > .sub-menu {
+        list-style: none;
+        padding: 0;
+        margin: $spacing-sm 0 0 $spacing-lg;
+
+        li a {
+          color: rgba($color-white, 0.7);
+          text-decoration: none;
+          font-size: $font-size-base;
+          font-weight: 500;
+          display: block;
+          padding: $spacing-xs 0;
+          transition: color 0.2s ease;
+
+          &:hover {
+            color: var(--color-primary);
+          }
+        }
+      }
+    }
+  }
+
+  &__section {
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: $spacing-sm 0 0 $spacing-base;
+
+      a {
+        color: rgba($color-white, 0.7);
+        text-decoration: none;
+        font-size: $font-size-base;
+        display: block;
+        padding: $spacing-xs 0;
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: var(--color-primary);
+        }
+      }
+    }
+  }
+
+  &__title {
+    color: $color-white;
+    text-decoration: none;
+    font-size: $font-size-xl;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: block;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-base;
+    padding-top: $spacing-lg;
+    border-top: 1px solid rgba($color-white, 0.1);
+
+    a {
+      color: $color-white;
+      text-decoration: none;
+      font-size: $font-size-lg;
+      font-weight: 600;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  &__cta {
+    display: inline-block;
+    background: var(--color-primary);
+    color: $color-white !important;
+    text-align: center;
+    padding: $spacing-base $spacing-lg;
+    border-radius: $radius-sm;
+    margin-top: $spacing-base;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__social {
+    display: flex;
+    gap: $spacing-base;
+    padding-top: $spacing-xl;
+    justify-content: center;
+
+    a {
+      color: rgba($color-white, 0.7);
+      transition: all 0.2s ease;
+
+      &:hover {
+        color: var(--color-primary);
+        transform: translateY(-3px);
+      }
+    }
+  }
+}
+
+// ===========================================
+// BODY PADDING
+// ===========================================
+body {
+  padding-top: 102px; 
+
+  @media (max-width: $breakpoint-md) {
+    padding-top: 70px;
+  }
+}

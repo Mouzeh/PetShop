@@ -1,0 +1,293 @@
+// ===========================================
+// FOOTER - Estilo Premium
+// ===========================================
+
+.footer {
+  background: $color-bg-dark;
+  color: $color-white;
+  padding-top: $spacing-section;
+
+  &__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+  }
+
+  // ===========================================
+  // MAIN GRID
+  // ===========================================
+  &__main {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr);
+    gap: $spacing-2xl;
+    padding-bottom: $spacing-2xl;
+    border-bottom: 1px solid rgba($color-white, 0.1);
+
+    @media (max-width: $breakpoint-xl) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: $breakpoint-lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: $spacing-xl;
+    }
+  }
+
+  // ===========================================
+  // COLUMNS
+  // ===========================================
+  &__col {
+    &--brand {
+      @media (max-width: $breakpoint-xl) {
+        grid-column: span 3;
+      }
+
+      @media (max-width: $breakpoint-lg) {
+        grid-column: span 2;
+      }
+
+      @media (max-width: $breakpoint-md) {
+        grid-column: span 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  }
+
+  &__logo {
+    display: inline-block;
+    margin-bottom: $spacing-base;
+
+    img,
+    .custom-logo {
+      height: 50px;
+      width: auto;
+      transition: opacity 0.3s ease;
+    }
+
+    &:hover img,
+    &:hover .custom-logo {
+      opacity: 0.8;
+    }
+  }
+
+  &__description {
+    color: rgba($color-white, 0.7);
+    line-height: 1.7;
+    margin-bottom: $spacing-lg;
+    max-width: 320px;
+    font-size: $font-size-sm;
+
+    @media (max-width: $breakpoint-md) {
+      max-width: 100%;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: $spacing-lg;
+    color: $color-white;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 30px;
+      height: 2px;
+      background: var(--color-primary);
+
+      @media (max-width: $breakpoint-md) {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  }
+
+  // ===========================================
+  // LINKS
+  // ===========================================
+  &__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: $spacing-sm;
+    }
+
+    a {
+      color: rgba($color-white, 0.7);
+      text-decoration: none;
+      font-size: $font-size-sm;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: $spacing-xs;
+
+      &::before {
+        content: '';
+        width: 0;
+        height: 1px;
+        background: var(--color-primary);
+        transition: width 0.2s ease;
+      }
+
+      &:hover {
+        color: $color-white;
+
+        &::before {
+          width: 15px;
+        }
+
+        @media (min-width: $breakpoint-md) {
+          transform: translateX(5px);
+        }
+      }
+    }
+  }
+
+  // ===========================================
+  // CONTACT
+  // ===========================================
+  &__contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: $spacing-sm;
+      margin-bottom: $spacing-base;
+      color: rgba($color-white, 0.7);
+      font-size: $font-size-sm;
+
+      @media (max-width: $breakpoint-md) {
+        justify-content: center;
+      }
+
+      svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: var(--color-primary);
+      }
+
+      a {
+        color: rgba($color-white, 0.7);
+        text-decoration: none;
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: $color-white;
+        }
+      }
+    }
+  }
+
+  &__cta {
+    display: inline-block;
+    background: var(--color-primary);
+    color: $color-white;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: $spacing-sm $spacing-lg;
+    border-radius: $radius-sm;
+    margin-top: $spacing-base;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-2px);
+    }
+  }
+
+  // ===========================================
+  // SOCIAL
+  // ===========================================
+  &__social {
+    display: flex;
+    gap: $spacing-sm;
+
+    @media (max-width: $breakpoint-md) {
+      justify-content: center;
+    }
+
+    a {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba($color-white, 0.1);
+      border-radius: 50%;
+      color: $color-white;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: var(--color-primary);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 20px rgba(227, 30, 36, 0.4);
+      }
+
+      svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+    }
+  }
+
+  // ===========================================
+  // BOTTOM
+  // ===========================================
+  &__bottom {
+    padding: $spacing-lg 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $spacing-base;
+
+    @media (max-width: $breakpoint-md) {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  &__copyright {
+    color: rgba($color-white, 0.5);
+    font-size: $font-size-sm;
+    margin: 0;
+  }
+
+  &__legal {
+    display: flex;
+    gap: $spacing-lg;
+
+    a {
+      color: rgba($color-white, 0.5);
+      text-decoration: none;
+      font-size: $font-size-sm;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+}

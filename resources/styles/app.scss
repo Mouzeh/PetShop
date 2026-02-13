@@ -1,0 +1,26 @@
+// Variables y Mixins
+@import 'variables';
+@import 'mixins';
+
+// Base
+@import 'base/reset';
+@import 'base/typography';
+
+// Layouts
+@import 'layouts/container';
+
+// Components
+@import 'components/buttons';
+@import 'components/hero';
+@import 'components/product-card';
+@import 'components/header';
+@import 'components/footer';
+@import 'components/pillars-bar';   
+
+// Sections
+@import 'sections/product-slider';
+@import 'sections/split-columns';
+@import 'sections/featured-products';
+@import 'sections/about';
+@import 'sections/category-page';
+@import 'sections/pages';

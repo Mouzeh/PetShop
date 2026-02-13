@@ -1,0 +1,162 @@
+// ===========================================
+// CONTAINER - Layout principal
+// ===========================================
+
+.container {
+  width: 100%;
+  max-width: $container-width;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $spacing-lg;
+  padding-right: $spacing-lg;
+
+  @media (max-width: $breakpoint-md) {
+    padding-left: $spacing-base;
+    padding-right: $spacing-base;
+  }
+
+  // Variantes de tamaño
+  &--sm {
+    max-width: 640px;
+  }
+
+  &--md {
+    max-width: 768px;
+  }
+
+  &--lg {
+    max-width: 1024px;
+  }
+
+  &--xl {
+    max-width: 1280px;
+  }
+
+  &--full {
+    max-width: 100%;
+  }
+}
+
+// Grid system básico
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -$spacing-base;
+  margin-right: -$spacing-base;
+}
+
+.col {
+  flex: 1;
+  padding-left: $spacing-base;
+  padding-right: $spacing-base;
+}
+
+// Columnas específicas
+@for $i from 1 through 12 {
+  .col-#{$i} {
+    flex: 0 0 calc($i / 12 * 100%);
+    max-width: calc($i / 12 * 100%);
+    padding-left: $spacing-base;
+    padding-right: $spacing-base;
+  }
+}
+
+// Responsive columns
+@media (max-width: $breakpoint-lg) {
+  @for $i from 1 through 12 {
+    .col-md-#{$i} {
+      flex: 0 0 calc($i / 12 * 100%);
+      max-width: calc($i / 12 * 100%);
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  @for $i from 1 through 12 {
+    .col-sm-#{$i} {
+      flex: 0 0 calc($i / 12 * 100%);
+      max-width: calc($i / 12 * 100%);
+    }
+  }
+
+  // Full width en mobile por defecto
+  .col-sm-full {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+// Flexbox utilities
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-around {
+  justify-content: space-around;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+// Gap utilities
+.gap-sm { gap: $spacing-sm; }
+.gap { gap: $spacing-base; }
+.gap-md { gap: $spacing-md; }
+.gap-lg { gap: $spacing-lg; }
+.gap-xl { gap: $spacing-xl; }
+
+// Section spacing
+.section {
+  padding-top: $spacing-section;
+  padding-bottom: $spacing-section;
+
+  @media (max-width: $breakpoint-md) {
+    padding-top: $spacing-2xl;
+    padding-bottom: $spacing-2xl;
+  }
+
+  &--sm {
+    padding-top: $spacing-2xl;
+    padding-bottom: $spacing-2xl;
+  }
+
+  &--lg {
+    padding-top: calc($spacing-section * 1.5);
+    padding-bottom: calc($spacing-section * 1.5);
+  }
+}
+
+// Background colors
+.bg-white { background-color: $color-white; }
+.bg-light { background-color: $color-bg-light; }
+.bg-dark { background-color: $color-bg-dark; }
+.bg-primary { background-color: $color-primary; }

@@ -1,0 +1,182 @@
+// ===========================================
+// TYPOGRAPHY - Estilos tipográficos
+// ===========================================
+// Nota: Google Fonts se carga dinámicamente desde el Customizer
+
+// Párrafos
+p {
+  margin-bottom: $spacing-base;
+  line-height: 1.7;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Lead text
+.lead {
+  font-size: $font-size-xl;
+  font-weight: 400;
+  line-height: 1.6;
+  color: $color-text-light;
+}
+
+// Small text
+.small,
+small {
+  font-size: $font-size-sm;
+}
+
+// Strong
+strong,
+b {
+  font-weight: 700;
+}
+
+// Emphasis
+em,
+i {
+  font-style: italic;
+}
+
+// Underline
+u {
+  text-decoration: underline;
+  text-decoration-color: $color-primary;
+  text-underline-offset: 3px;
+}
+
+// Mark / highlight
+mark {
+  background: rgba($color-primary-static, 0.2);
+  padding: 0.1em 0.3em;
+  border-radius: $radius-sm;
+}
+
+// Blockquote
+blockquote {
+  border-left: 4px solid $color-primary;
+  padding: $spacing-base $spacing-lg;
+  margin: $spacing-lg 0;
+  font-size: $font-size-lg;
+  font-style: italic;
+  color: $color-text-light;
+  background: $color-bg-light;
+  border-radius: 0 $radius-base $radius-base 0;
+
+  cite {
+    display: block;
+    margin-top: $spacing-sm;
+    font-size: $font-size-sm;
+    font-style: normal;
+    font-weight: 600;
+    color: $color-text;
+
+    &::before {
+      content: '— ';
+    }
+  }
+}
+
+// Code
+code {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+  font-size: 0.9em;
+  background: $color-bg-light;
+  padding: 0.2em 0.4em;
+  border-radius: $radius-sm;
+  color: $color-primary;
+}
+
+pre {
+  background: $color-bg-dark;
+  color: $color-white;
+  padding: $spacing-lg;
+  border-radius: $radius-md;
+  overflow-x: auto;
+  margin: $spacing-lg 0;
+
+  code {
+    background: none;
+    padding: 0;
+    color: inherit;
+  }
+}
+
+// Lists with bullets
+.list-bullet {
+  list-style: none;
+  padding-left: 0;
+
+  li {
+    position: relative;
+    padding-left: $spacing-lg;
+    margin-bottom: $spacing-sm;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 6px;
+      height: 6px;
+      background: $color-primary;
+      border-radius: $radius-circle;
+    }
+  }
+}
+
+// Lists with checks
+.list-check {
+  list-style: none;
+  padding-left: 0;
+
+  li {
+    position: relative;
+    padding-left: $spacing-xl;
+    margin-bottom: $spacing-sm;
+
+    &::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: $color-primary;
+      font-weight: 700;
+    }
+  }
+}
+
+// Horizontal rule
+hr {
+  border: none;
+  height: 1px;
+  background: rgba($color-text, 0.1);
+  margin: $spacing-xl 0;
+}
+
+// Text colors
+.text-primary { color: $color-primary; }
+.text-muted { color: $color-text-muted; }
+.text-light { color: $color-text-light; }
+.text-white { color: $color-white; }
+.text-dark { color: $color-text; }
+
+// Text weights
+.font-light { font-weight: 300; }
+.font-normal { font-weight: 400; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-black { font-weight: 900; }
+
+// Text transform
+.uppercase { text-transform: uppercase; }
+.lowercase { text-transform: lowercase; }
+.capitalize { text-transform: capitalize; }
+
+// Letter spacing
+.tracking-tight { letter-spacing: -0.02em; }
+.tracking-normal { letter-spacing: 0; }
+.tracking-wide { letter-spacing: 0.05em; }
+.tracking-wider { letter-spacing: 0.1em; }

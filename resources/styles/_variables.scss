@@ -1,0 +1,104 @@
+// ===========================================
+// VARIABLES - PetShop Theme
+// ===========================================
+// Estos valores son defaults. Los colores principales
+// se pueden personalizar desde WordPress > Personalizar
+
+// CSS Custom Properties (valores por defecto)
+:root {
+  --color-primary: #E31E24;
+  --color-primary-dark: #b8181d;
+  --color-primary-light: #ff4a4f;
+  --color-secondary: #1A1A1A;
+  --color-accent: #E67E22;
+  --color-blue: #4A90A4;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+// Colores principales (usando CSS variables para personalización)
+$color-primary: var(--color-primary);
+$color-primary-dark: var(--color-primary-dark);
+$color-primary-light: var(--color-primary-light);
+$color-secondary: var(--color-secondary);
+$color-accent: var(--color-accent);
+$color-blue: var(--color-blue);
+
+// Colores estáticos (para funciones SCSS como rgba, darken, lighten)
+$color-primary-static: #E31E24;
+$color-primary-dark-static: #b8181d;
+$color-accent-static: #E67E22;
+$color-accent-dark-static: #c66a1a;
+
+// Colores de texto
+$color-text: #333333;
+$color-text-light: #666666;
+$color-text-muted: #999999;
+
+// Fondos
+$color-bg: #FFFFFF;
+$color-bg-light: #F8F9FA;
+$color-bg-dark: #1A1A1A;
+$color-white: #FFFFFF;
+
+// Gradientes (usando colores estáticos para compatibilidad SCSS)
+$gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+$gradient-dark: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+$gradient-blue: linear-gradient(135deg, #4A90A4 0%, #3a7286 100%);
+$gradient-orange: linear-gradient(135deg, #E67E22 0%, #c66a1a 100%);
+
+// Tipografía (usando CSS variable para personalización)
+$font-primary: var(--font-family);
+$font-heading: var(--font-family);
+
+// Tamaños de fuente
+$font-size-xs: 0.75rem;
+$font-size-sm: 0.875rem;
+$font-size-base: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-xl: 1.25rem;
+$font-size-2xl: 1.5rem;
+$font-size-3xl: 2rem;
+$font-size-4xl: 2.5rem;
+$font-size-5xl: 3.5rem;
+$font-size-6xl: 4.5rem;
+
+// Espaciado
+$container-width: 1200px;
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-base: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+$spacing-2xl: 4rem;
+$spacing-3xl: 5rem;
+$spacing-section: 6rem;
+
+// Breakpoints
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+
+// Transiciones
+$transition-fast: all 0.15s ease;
+$transition-base: all 0.3s ease;
+$transition-slow: all 0.5s ease;
+$transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+// Sombras
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-base: 0 4px 6px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 6px 12px rgba(0, 0, 0, 0.15);
+$shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.2);
+$shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.25);
+$shadow-glow: 0 0 30px rgba(227, 30, 36, 0.3); // Usa color estático para compatibilidad SCSS
+
+// Bordes
+$radius-sm: 4px;
+$radius-base: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 24px;
+$radius-full: 50px;
+$radius-circle: 50%;
